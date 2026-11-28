@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#174b36">
+
+    <title>Student Dashboard | Sai Lost & Found</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="student-dashboard-page">
+
+    <!-- Navigation -->
+    <header class="navbar">
+
+        <a href="/index.html" class="logo">
+            <img src="/assets/clg.png" alt="Sai University Logo">
+            <span>Lost & Found</span>
+        </a>
+
+        <nav>
+            <a href="/index.html">Home</a>
+            <a href="/browse.html">Browse Items</a>
+            <a href="/report.html">Report Item</a>
+        </nav>
+
+        <!-- Student Account -->
+        <div class="student-account-area" id="studentAccountArea">
+
+            <button type="button"
+                    class="student-profile-trigger"
+                    id="studentProfileTrigger"
+                    aria-label="Open account menu"
+                    aria-expanded="false">
+
+                <span class="student-profile-avatar" id="studentAvatar">
+                    S
+                </span>
+
+                <span class="student-profile-arrow">⌄</span>
+
+            </button>
+
+            <div class="student-account-dropdown" id="studentAccountDropdown">
+
+                <div class="student-account-info">
+
+                    <div class="student-account-avatar" id="studentAccountAvatar">
+                        S
+                    </div>
+
+                    <div>
+                        <strong id="accountStudentName">Student</strong>
+                        <span id="accountStudentEmail">Email unavailable</span>
+                        <small>Student Account</small>
+                    </div>
+
+                </div>
+
+                <div class="student-account-divider"></div>
+
+                <a href="/index.html" class="student-account-link">
+                    ← Back to Home
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- Dashboard -->
+    <main class="dashboard-container">
+
+        <a href="/index.html" class="dashboard-back-home">
+            ← Back to Home
+        </a>
+
+
+        <!-- Welcome -->
+        <section class="dashboard-heading">
+
+            <span class="dashboard-eyebrow">STUDENT PORTAL</span>
+
+            <h1>
+                Welcome, <span id="studentName">Student</span>!
+            </h1>
+
+            <p>
+                Manage your lost and found item reports.
+            </p>
+
+        </section>
+
+
+        <!-- Statistics -->
+        <section class="dashboard-stats">
+
+            <div class="dashboard-card reports-stat">
+
+                <div class="stat-icon">📦</div>
+
+                <h3>My Reports</h3>
+
+                <p id="totalReports">0</p>
+
+                <span>Items you have reported</span>
+
+            </div>
+
+
+            <div class="dashboard-card claims-stat">
+
+                <div class="stat-icon">🔍</div>
+
+                <h3>My Claims</h3>
+
+                <p id="totalClaims">0</p>
+
+                <span>Items you have claimed</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- Actions -->
+        <section class="dashboard-actions">
+
+            <a href="/report.html" class="primary-btn">
+                + Report an Item
+            </a>
+
+            <a href="/browse.html" class="secondary-btn">
+                Browse Items →
+            </a>
+
+        </section>
+
+
+        <!-- Reported Items -->
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">YOUR ACTIVITY</span>
+                    <h2>My Reported Items</h2>
+                    <p class="dashboard-section-description">
+                        Track the items you have reported.
+                    </p>
+                </div>
+
+            </div>
+
+            <div id="reportedItems" aria-live="polite">
+                Loading reports...
+            </div>
+
+        </section>
+
+
+        <!-- Claims -->
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">CLAIM TRACKER</span>
+                    <h2>My Claims</h2>
+                    <p class="dashboard-section-description">
+                        Follow the progress of your item claims.
+                    </p>
+                </div>
+
+            </div>
+
+            <div id="myClaims" aria-live="polite">
+                Loading claims...
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="/js/student-dashboard.js"></script>
+
+</body>
+</html>

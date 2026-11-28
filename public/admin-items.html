@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Item Reports | Sai University</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="admin-items-page">
+
+    <header class="navbar">
+        <div class="logo">
+            <img src="/assets/clg.png" alt="Sai University Logo">
+            <span>Admin Panel</span>
+        </div>
+
+        <nav>
+            <a href="/admin-dashboard.html">Dashboard</a>
+            <a href="/admin-claims.html">Manage Claims</a>
+            <a href="/browse.html">Browse Items</a>
+        </nav>
+    </header>
+
+    <main class="dashboard-container">
+
+        <a href="/admin-dashboard.html" class="admin-back-button">
+            <span>←</span> Back to Dashboard
+        </a>
+
+        <section class="admin-items-heading">
+            <h1>Manage Item Reports</h1>
+            <p>Review and manage student-submitted lost and found reports.</p>
+        </section>
+
+        <div id="message" role="status" aria-live="polite"></div>
+
+        <section id="pendingItemsContainer">
+            <p>Loading reports...</p>
+        </section>
+
+    </main>
+
+    <script src="/js/admin-items.js"></script>
+
+</body>
+</html>

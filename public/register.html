@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | Sai Lost & Found</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="register-page">
+
+    <header class="navbar">
+
+        <a href="/index.html" class="logo">
+            <img src="/assets/clg.png" alt="Sai University Logo">
+            <span>Lost & Found</span>
+        </a>
+
+        <nav>
+            <a href="/index.html">Home</a>
+            <a href="/browse.html">Browse Items</a>
+            <a href="/login.html">Login</a>
+        </nav>
+
+    </header>
+
+
+    <main class="auth-container">
+
+        <section class="auth-card">
+
+            <a href="/index.html" class="back-home-btn">
+                <span>←</span> Back to Home
+            </a>
+
+            <h1>Create Account</h1>
+
+            <p>Join Sai University's Lost and Found Portal.</p>
+
+
+            <form id="registerForm">
+
+                <label for="firstName">First Name</label>
+                <input
+                    type="text"
+                    id="firstName"
+                    placeholder="Enter your first name"
+                    required
+                >
+
+                <label for="lastName">Last Name</label>
+                <input
+                    type="text"
+                    id="lastName"
+                    placeholder="Enter your last name"
+                    required
+                >
+
+                <label for="registrationNumber">
+                    Registration Number / Staff ID
+                </label>
+
+                <input
+                    type="text"
+                    id="registrationNumber"
+                    placeholder="Enter your university ID"
+                    required
+                >
+
+                <label for="email">University Email</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your university email"
+                    required
+                >
+
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Create a password"
+                    minlength="6"
+                    required
+                >
+
+                <label for="confirmPassword">Confirm Password</label>
+
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Re-enter your password"
+                    minlength="6"
+                    required
+                >
+
+                <button type="submit" class="auth-button">
+                    Create Account
+                </button>
+
+                <p id="message"></p>
+
+            </form>
+
+
+            <p class="auth-footer">
+                Already have an account?
+                <a href="/login.html">Login</a>
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <script src="/js/register.js"></script>
+
+</body>
+
+</html>

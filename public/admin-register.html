@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Registration | Campus Lost and Found</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <img src="/assets/clg.png" alt="Sai University Logo">
+            <span>Admin Registration</span>
+        </div>
+
+        <nav>
+            <a href="/index.html">Home</a>
+            <a href="/admin-login.html">Admin Login</a>
+            <a href="/login.html">Student Portal</a>
+        </nav>
+    </header>
+
+    <main class="form-container">
+        <h2>Admin Registration</h2>
+        <p>Create a new administrator account.</p>
+
+        <form id="adminRegisterForm">
+
+            <input type="text" id="firstName"
+                placeholder="First Name" required>
+
+            <input type="text" id="lastName"
+                placeholder="Last Name" required>
+
+            <input type="text" id="registrationNumber"
+                placeholder="Staff ID" required>
+
+            <input type="email" id="email"
+                placeholder="Admin Email" required>
+
+            <input type="password" id="password"
+                placeholder="Password (minimum 8 characters)"
+                minlength="8" required>
+
+            <input type="password" id="setupKey"
+                placeholder="Admin Setup Key" required>
+
+            <button type="submit">Create Admin Account</button>
+
+            <p id="message"></p>
+        </form>
+    </main>
+
+    <script src="/js/admin-register.js"></script>
+
+</body>
+</html>

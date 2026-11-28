@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#174b36">
+    <meta name="description" content="Sai University Campus Lost and Found Portal.">
+    <title>Campus Lost & Found | Sai University</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="home-page">
+
+    <!-- Navigation -->
+    <header class="navbar">
+
+        <a href="/index.html" class="logo">
+            <img src="/assets/clg.png" alt="Sai University Logo">
+            <span>Lost & Found</span>
+        </a>
+
+        <nav id="navbarLinks">
+            <a href="/index.html" class="active">Home</a>
+            <a href="/browse.html">Browse Items</a>
+            <a href="#faq">FAQ</a>
+        </nav>
+
+        <div class="account-area" id="accountArea">
+
+            <a href="/login.html" id="authBtn" class="login-btn">
+                Log In
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- Main Hero Section -->
+    <main class="hero">
+
+        <section class="campus-section">
+
+            <div class="campus-image">
+                <img src="/assets/campus.jpg" alt="Sai University Campus">
+            </div>
+
+            <div class="campus-description">
+
+                <span>CAMPUS COMMUNITY</span>
+
+                <h3>Lost something on campus?</h3>
+
+                <p>
+                    From classrooms to cafeterias, help reunite
+                    lost belongings with their owners through
+                    our campus community.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <section class="content-section">
+
+            <div class="hero-text">
+
+                <span>WELCOME TO SAI LOST & FOUND</span>
+
+                <h1>
+                    Find it.<br>
+                    Report it.<br>
+                    Reunite it.
+                </h1>
+
+                <p>
+                    A simple way for Sai University students
+                    to report lost items, browse found items,
+                    and reconnect belongings with their owners.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="/report.html" class="primary-btn">
+                        Report an Item <span aria-hidden="true">→</span>
+                    </a>
+
+                    <a href="/browse.html" class="secondary-btn">
+                        Browse Items <span aria-hidden="true">→</span>
+                    </a>
+
+                </div>
+
+                <div class="hero-note">
+                    <span class="hero-note-dot"></span>
+                    Built for the Sai University community
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section-heading">
+
+        <span>HELP CENTER</span>
+
+        <h2>Frequently Asked Questions</h2>
+
+        <p class="faq-intro">
+            Everything you need to know about using the campus
+            Lost & Found portal.
+        </p>
+
+        <div class="faq-content">
+
+            <div class="faq-card">
+                <h3>How does the portal work?</h3>
+                <p>
+                    Students can report lost or found belongings,
+                    browse reported items and submit claims to
+                    recover their belongings.
+                </p>
+            </div>
+
+            <div class="faq-card">
+                <h3>How can I report an item?</h3>
+                <p>
+                    Log in to your student account and use the
+                    Report Item option to submit an item report.
+                </p>
+            </div>
+
+            <div class="faq-card">
+                <h3>How do I claim an item?</h3>
+                <p>
+                    Browse approved found items and submit a claim
+                    if you believe an item belongs to you.
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- Contact Support Section -->
+        <div class="faq-contact">
+
+            <div class="faq-contact-icon">
+                <svg viewBox="0 0 24 24"
+                     width="25"
+                     height="25"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <rect x="3" y="5" width="18" height="14" rx="2"/>
+                    <path d="m3 7 9 6 9-6"/>
+
+                </svg>
+            </div>
+
+            <h3>Still have questions?</h3>
+
+            <p>
+                Can't find the answer you're looking for?
+                Have another question or facing an issue?
+                Our support team is here to help.
+            </p>
+
+            <a href="mailto:saiuniversity.support@example.com"
+               class="faq-contact-btn">
+
+                Contact Support <span aria-hidden="true">→</span>
+
+            </a>
+
+            <small>
+                saiuniversity.support@example.com
+            </small>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <h3>SAI Lost & Found</h3>
+
+        <p>Helping students reunite with their belongings.</p>
+
+        <p class="footer-copy">
+            © 2026 Sai University | Student Project
+        </p>
+
+    </footer>
+
+
+    <!-- Logout Confirmation Popup -->
+    <div class="logout-overlay" id="logoutModal" aria-hidden="true">
+
+        <div class="logout-dialog" role="dialog" aria-modal="true"
+             aria-labelledby="logoutTitle">
+
+            <div class="logout-icon">
+
+                <svg viewBox="0 0 24 24"
+                     width="27"
+                     height="27"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="M10 17l5-5-5-5"/>
+                    <path d="M15 12H3"/>
+                    <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/>
+
+                </svg>
+
+            </div>
+
+            <h2 id="logoutTitle">Leaving so soon?</h2>
+
+            <p>
+                Are you sure you want to log out of your account?
+            </p>
+
+            <div class="logout-actions">
+
+                <button type="button"
+                        id="cancelLogoutBtn"
+                        class="cancel-logout-btn">
+                    Cancel
+                </button>
+
+                <button type="button"
+                        id="confirmLogoutBtn"
+                        class="confirm-logout-btn">
+                    Yes, Logout
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Account Navigation Logic -->
+    <script>
+
+        document.addEventListener('DOMContentLoaded', () => {
+
+            let user = null;
+
+            try {
+                user = JSON.parse(localStorage.getItem('user') || 'null');
+            } catch (error) {
+                console.error('Unable to read account information.');
+            }
+
+            const token = localStorage.getItem('token');
+
+            const accountArea = document.getElementById('accountArea');
+            const navbarLinks = document.getElementById('navbarLinks');
+
+            const logoutModal = document.getElementById('logoutModal');
+            const cancelLogoutBtn = document.getElementById('cancelLogoutBtn');
+            const confirmLogoutBtn = document.getElementById('confirmLogoutBtn');
+
+            if (!accountArea) return;
+
+            // NOT LOGGED IN
+            if (!user || !token) {
+
+                accountArea.innerHTML = `
+                    <a href="/login.html" class="login-btn">
+                        Log In
+                    </a>
+                `;
+
+                return;
+            }
+
+            // USER DETAILS
+            const email = user.email || 'Email unavailable';
+
+            const name =
+                user.name ||
+                user.fullName ||
+                email.split('@')[0] ||
+                'Student';
+
+            const safeName = name.replace(/[<>&"']/g, '');
+            const safeEmail = email.replace(/[<>&"']/g, '');
+
+            // PROFILE INITIALS
+            const initials = name
+                .trim()
+                .split(/\s+/)
+                .slice(0, 2)
+                .map(part => part.charAt(0).toUpperCase())
+                .join('') || 'U';
+
+            const isAdmin = user.role === 'admin';
+
+            const dashboardLink = isAdmin
+                ? '/admin-dashboard.html'
+                : '/student-dashboard.html';
+
+
+            // NAVIGATION LINKS
+            navbarLinks.innerHTML = `
+
+                <a href="/index.html" class="active">Home</a>
+
+                <a href="/browse.html">Browse Items</a>
+
+                ${isAdmin
+                    ? `<a href="/admin-items.html">Reports</a>
+                       <a href="/admin-claims.html">Claims</a>`
+                    : `<a href="/report.html">Report Item</a>
+                       <a href="#faq">FAQ</a>`
+                }
+
+            `;
+
+
+            // SEPARATE DASHBOARD BUTTON AND PROFILE MENU
+            accountArea.innerHTML = `
+
+                <a href="${dashboardLink}" class="dashboard-nav-btn">
+                    Dashboard
+                </a>
+
+                <div class="profile-wrapper">
+
+                    <button type="button"
+                            class="profile-trigger"
+                            id="profileTrigger"
+                            aria-label="Open account menu"
+                            aria-expanded="false">
+
+                        <span class="profile-avatar">${initials}</span>
+
+                        <span class="profile-arrow">⌄</span>
+
+                    </button>
+
+
+                    <!-- ACCOUNT DROPDOWN -->
+                    <div class="account-dropdown" id="accountDropdown">
+
+                        <div class="account-user-info">
+
+                            <div class="account-avatar">
+                                ${initials}
+                            </div>
+
+                            <div class="account-user-details">
+
+                                <strong>${safeName}</strong>
+
+                                <span>${safeEmail}</span>
+
+                                <small>
+                                    ${isAdmin ? 'Administrator' : 'Student Account'}
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                        <div class="account-divider"></div>
+
+                        <a href="${dashboardLink}" class="account-menu-link">
+
+                            <span>▦</span>
+                            My Dashboard
+
+                        </a>
+
+                        <button type="button"
+                                class="account-logout-btn"
+                                id="logoutBtn">
+
+                            <span>↪</span>
+                            Logout
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            `;
+
+
+            const profileTrigger = document.getElementById('profileTrigger');
+            const accountDropdown = document.getElementById('accountDropdown');
+            const logoutBtn = document.getElementById('logoutBtn');
+
+
+            // OPEN / CLOSE PROFILE MENU
+            profileTrigger.addEventListener('click', (event) => {
+
+                event.stopPropagation();
+
+                const isOpen = accountDropdown.classList.toggle('show');
+
+                profileTrigger.setAttribute('aria-expanded', isOpen);
+
+            });
+
+
+            // CLOSE WHEN CLICKING OUTSIDE
+            document.addEventListener('click', (event) => {
+
+                if (!accountArea.contains(event.target)) {
+
+                    accountDropdown.classList.remove('show');
+
+                    profileTrigger.setAttribute('aria-expanded', 'false');
+
+                }
+
+            });
+
+
+            // LOGOUT POPUP
+            function openLogoutModal() {
+
+                logoutModal.classList.add('active');
+
+                logoutModal.setAttribute('aria-hidden', 'false');
+
+                cancelLogoutBtn.focus();
+
+            }
+
+
+            function closeLogoutModal() {
+
+                logoutModal.classList.remove('active');
+
+                logoutModal.setAttribute('aria-hidden', 'true');
+
+            }
+
+
+            // OPEN LOGOUT CONFIRMATION
+            logoutBtn.addEventListener('click', () => {
+
+                accountDropdown.classList.remove('show');
+
+                profileTrigger.setAttribute('aria-expanded', 'false');
+
+                openLogoutModal();
+
+            });
+
+
+            // CANCEL LOGOUT
+            cancelLogoutBtn.addEventListener('click', closeLogoutModal);
+
+
+            // CLOSE POPUP WHEN CLICKING OUTSIDE
+            logoutModal.addEventListener('click', (event) => {
+
+                if (event.target === logoutModal) {
+                    closeLogoutModal();
+                }
+
+            });
+
+
+            // ESCAPE KEY
+            document.addEventListener('keydown', (event) => {
+
+                if (event.key === 'Escape') {
+
+                    closeLogoutModal();
+
+                    accountDropdown.classList.remove('show');
+
+                    profileTrigger.setAttribute('aria-expanded', 'false');
+
+                }
+
+            });
+
+
+            // CONFIRM LOGOUT
+            confirmLogoutBtn.addEventListener('click', () => {
+
+                localStorage.removeItem('token');
+
+                localStorage.removeItem('user');
+
+                window.location.href = isAdmin
+                    ? '/admin-login.html'
+                    : '/login.html';
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>

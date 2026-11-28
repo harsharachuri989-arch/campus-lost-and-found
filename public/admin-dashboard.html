@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Sai Lost & Found</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">
+        <img src="assets/clg.png" alt="Sai University Logo">
+        <span>Admin Panel</span>
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="browse.html">Browse Items</a>
+        <a href="admin-items.html">Reports</a>
+        <a href="admin-claims.html">Claims</a>
+    </nav>
+</header>
+
+<main class="dashboard-container">
+
+    <h1>Admin Dashboard</h1>
+    <p>Manage campus lost and found reports and student claims.</p>
+
+    <section class="dashboard-stats">
+
+        <div class="dashboard-card">
+            <h3>Total Students</h3>
+            <h2 id="totalStudents">0</h2>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Total Reports</h3>
+            <h2 id="totalItems">0</h2>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Lost Items</h3>
+            <h2 id="totalLostItems">0</h2>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Found Items</h3>
+            <h2 id="totalFoundItems">0</h2>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Pending Claims</h3>
+            <h2 id="pendingClaims">0</h2>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Approved Claims</h3>
+            <h2 id="approvedClaims">0</h2>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Rejected Claims</h3>
+            <h2 id="rejectedClaims">0</h2>
+        </div>
+
+    </section>
+
+    <section class="dashboard-section">
+        <h2>Admin Management</h2>
+
+        <div class="dashboard-actions">
+            <a href="admin-items.html" class="primary-btn">
+                Manage Item Reports
+            </a>
+
+            <a href="admin-claims.html" class="secondary-btn">
+                Manage Student Claims
+            </a>
+        </div>
+    </section>
+
+    <div id="adminMessage"></div>
+
+</main>
+
+<script src="js/admin-dashboard.js"></script>
+
+</body>
+</html>

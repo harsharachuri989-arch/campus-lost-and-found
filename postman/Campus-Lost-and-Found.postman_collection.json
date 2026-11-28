@@ -1,0 +1,1340 @@
+{
+  "info": {
+    "name": "Sai University - Campus Lost and Found Portal",
+    "_postman_id": "sai-lost-found-collection-v1",
+    "description": "Automated API Test Suite for the Sai University Campus Lost and Found Portal. Covers student/admin authentication, RBAC boundaries, item reporting, approval workflows, claim submission, competing claim auto-rejection, physical item handover confirmation, and password recovery OTP handling.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Authentication",
+      "description": "Student and Administrator authentication, registration, and strict portal role-boundary separation tests.",
+      "item": [
+        {
+          "name": "1. Student Registration",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Generate unique timestamp credentials to guarantee fresh registration on every run",
+                  "const ts = Date.now();",
+                  "const dynEmail = `student_${ts}@saiuniversity.edu.in`;",
+                  "const dynReg = `SAI${Math.floor(1000 + Math.random() * 9000)}`;",
+                  "pm.environment.set('studentEmail', dynEmail);",
+                  "pm.environment.set('studentPassword', 'StudentPass123!');",
+                  "pm.environment.set('studentRegNo', dynReg);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 201 Created', function () {",
+                  "    pm.expect(pm.response.code).to.eql(201);",
+                  "});",
+                  "",
+                  "pm.test('Response indicates successful registration', function () {",
+                  "    let jsonData = null;",
+                  "    try { jsonData = pm.response.json(); } catch (e) { jsonData = null; }",
+                  "    pm.expect(jsonData, 'Response body should be valid JSON').to.be.an('object');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData.userId).to.be.ok;",
+                  "    pm.expect(jsonData.message).to.include('registration successful');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Postman\",\n  \"lastName\": \"Student\",\n  \"registrationNumber\": \"{{studentRegNo}}\",\n  \"email\": \"{{studentEmail}}\",\n  \"password\": \"{{studentPassword}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "description": "Registers a new student account using dynamic valid Sai University credentials."
+          }
+        },
+        {
+          "name": "2. Student Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.expect(pm.response.code).to.eql(200);",
+                  "});",
+                  "",
+                  "pm.test('Returns valid student JWT and profile', function () {",
+                  "    let jsonData = null;",
+                  "    try { jsonData = pm.response.json(); } catch (e) { jsonData = null; }",
+                  "    pm.expect(jsonData, 'Response body should be valid JSON').to.be.an('object');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData.token).to.be.a('string');",
+                  "    pm.expect(jsonData.user).to.be.an('object');",
+                  "    pm.expect(jsonData.user.role).to.eql('student');",
+                  "    if (jsonData.token) {",
+                  "        pm.environment.set('studentToken', jsonData.token);",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"{{studentEmail}}\",\n  \"password\": \"{{studentPassword}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Authenticates the student, verifies student role, and stores studentToken."
+          }
+        },
+        {
+          "name": "3. Admin Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.expect(pm.response.code).to.eql(200);",
+                  "});",
+                  "",
+                  "pm.test('Returns valid admin JWT and profile', function () {",
+                  "    let jsonData = null;",
+                  "    try { jsonData = pm.response.json(); } catch (e) { jsonData = null; }",
+                  "    pm.expect(jsonData, 'Response body should be valid JSON').to.be.an('object');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData.token).to.be.a('string');",
+                  "    pm.expect(jsonData.user).to.be.an('object');",
+                  "    pm.expect(jsonData.user.role).to.eql('admin');",
+                  "    if (jsonData.token) {",
+                  "        pm.environment.set('adminToken', jsonData.token);",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/admin-login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "admin-login"
+              ]
+            },
+            "description": "Authenticates administrator account and sets adminToken."
+          }
+        },
+        {
+          "name": "4. Reject Student Credentials on Admin Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 403 Forbidden', function () {",
+                  "    pm.expect(pm.response.code).to.eql(403);",
+                  "});",
+                  "",
+                  "pm.test('Student is blocked with administrative boundary error', function () {",
+                  "    let jsonData = null;",
+                  "    try { jsonData = pm.response.json(); } catch (e) { jsonData = null; }",
+                  "    pm.expect(jsonData, 'Response body should be valid JSON').to.be.an('object');",
+                  "    pm.expect(jsonData.success).to.be.false;",
+                  "    pm.expect(jsonData.message).to.include('not an administrator');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"{{studentEmail}}\",\n  \"password\": \"{{studentPassword}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/admin-login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "admin-login"
+              ]
+            },
+            "description": "Confirms that student credentials cannot log in through the admin portal endpoint."
+          }
+        },
+        {
+          "name": "5. Reject Admin Credentials on Student Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 403 Forbidden', function () {",
+                  "    pm.expect(pm.response.code).to.eql(403);",
+                  "});",
+                  "",
+                  "pm.test('Admin is blocked from student portal login', function () {",
+                  "    let jsonData = null;",
+                  "    try { jsonData = pm.response.json(); } catch (e) { jsonData = null; }",
+                  "    pm.expect(jsonData, 'Response body should be valid JSON').to.be.an('object');",
+                  "    pm.expect(jsonData.success).to.be.false;",
+                  "    pm.expect(jsonData.message).to.include('Admin Login page');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Confirms that staff/admin credentials cannot log in through the student login endpoint."
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Item Management",
+      "description": "Item reporting, moderation queueing, admin review, and public visibility lifecycle tests.",
+      "item": [
+        {
+          "name": "6. Public Browse Items",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.expect(pm.response.code).to.eql(200);",
+                  "});",
+                  "",
+                  "pm.test('Returns item array and only approved items', function () {",
+                  "    let jsonData = null;",
+                  "    try { jsonData = pm.response.json(); } catch (e) { jsonData = null; }",
+                  "    pm.expect(jsonData, 'Response body should be valid JSON').to.be.an('object');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData.items).to.be.an('array');",
+                  "    jsonData.items.forEach(function(item) {",
+                  "        pm.expect(item.status).to.eql('approved');",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/items",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "items"
+              ]
+            },
+            "description": "Retrieves items list accessible to unauthenticated public visitors; verifies only approved items are listed."
+          }
+        },
+        {
+          "name": "7. Student Reports an Item",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 201 Created', function () {",
+                  "    pm.expect(pm.response.code).to.eql(201);",
+                  "});",
+                  "",
+                  "pm.test('Reported item starts in pending moderation status', function () {",
+                  "    let jsonData = null;",
+                  "    try { jsonData = pm.response.json(); } catch (e) { jsonData = null; }",
+                  "    pm.expect(jsonData, 'Response body should be valid JSON').to.be.an('object');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData.item).to.be.an('object');",
+                  "    pm.expect(jsonData.item.status).to.eql('pending');",
+                  "    pm.expect(jsonData.item._id).to.be.ok;",
+                  "    if (jsonData.item && jsonData.item._id) {",
+                  "        pm.environment.set('itemId', jsonData.item._id);",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"itemName\": \"Blue Scientific Calculator fx-991EX\",\n  \"category\": \"Electronics\",\n  \"description\": \"Found on the third-row desk in Academic Block Room 302.\",\n  \"location\": \"Academic Block Room 302\",\n  \"date\": \"2026-11-20\",\n  \"type\": \"found\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/items",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "items"
+              ]
+            },
+            "description": "Student submits a new found item report. Sets itemId environment variable."
+          }
+        },
+        {
+          "name": "8. Pending Item Hidden from Public",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.expect(pm.response.code).to.eql(200);",
+                  "});",
+                  "",
+                  "pm.test('Newly reported pending item is NOT listed publicly', function () {",
+                  "    let jsonData = null;",
+                  "    try { jsonData = pm.response.json(); } catch (e) { jsonData = null; }",
+                  "    pm.expect(jsonData, 'Response body should be valid JSON').to.be.an('object');",
+                  "    const currentId = pm.environment.get('itemId');",
+                  "    const found = jsonData.items ? jsonData.items.find(i => i._id === currentId) : null;",
+                  "    pm.expect(found).to.be.undefined;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/items",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "items"
+              ]
+            },
+            "description": "Verifies that the newly created pending item is not visible on the public browsing endpoint."
+          }
+        },
+        {
+          "name": "9. Admin Views Pending Items",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.expect(pm.response.code).to.eql(200);",
+                  "});",
+                  "",
+                  "pm.test('Pending queue includes the newly reported item', function () {",
+                  "    let jsonData = null;",
+                  "    try { jsonData = pm.response.json(); } catch (e) { jsonData = null; }",
+                  "    pm.expect(jsonData, 'Response body should be valid JSON').to.be.an('object');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    const currentId = pm.environment.get('itemId');",
+                  "    const exists = jsonData.items ? jsonData.items.some(i => i._id === currentId) : false;",
+                  "    pm.expect(exists).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/items/admin/pending",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "items",
+                "admin",
+                "pending"
+              ]
+            },
+            "description": "Admin accesses the moderation queue to view pending item reports."
+          }
+        },
+        {
+          "name": "10. Admin Approves Item",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.expect(pm.response.code).to.eql(200);",
+                  "});",
+                  "",
+                  "pm.test('Item status transitions to approved', function () {",
+                  "    let jsonData = null;",
+                  "    try { jsonData = pm.response.json(); } catch (e) { jsonData = null; }",
+                  "    pm.expect(jsonData, 'Response body should be valid JSON').to.be.an('object');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData.item.status).to.eql('approved');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"approved\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/items/{{itemId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "items",
+                "{{itemId}}",
+                "status"
+              ]
+            },
+            "description": "Admin reviews and approves the reported item."
+          }
+        },
+        {
+          "name": "11. Approved Item Visible Publicly",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.expect(pm.response.code).to.eql(200);",
+                  "});",
+                  "",
+                  "pm.test('Approved item now appears on public browse endpoint', function () {",
+                  "    let jsonData = null;",
+                  "    try { jsonData = pm.response.json(); } catch (e) { jsonData = null; }",
+                  "    pm.expect(jsonData, 'Response body should be valid JSON').to.be.an('object');",
+                  "    const currentId = pm.environment.get('itemId');",
+                  "    const exists = jsonData.items ? jsonData.items.some(i => i._id === currentId) : false;",
+                  "    pm.expect(exists).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/items",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "items"
+              ]
+            },
+            "description": "Verifies that once approved by admin, the item is immediately queryable by public users."
+          }
+        },
+        {
+          "name": "12. Admin Rejects Item",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Create a dedicated item to be rejected",
+                  "pm.sendRequest({",
+                  "    url: pm.environment.get('baseUrl') + '/api/items',",
+                  "    method: 'POST',",
+                  "    header: {",
+                  "        'Content-Type': 'application/json',",
+                  "        'Authorization': 'Bearer ' + pm.environment.get('studentToken')",
+                  "    },",
+                  "    body: {",
+                  "        mode: 'raw',",
+                  "        raw: JSON.stringify({",
+                  "            itemName: 'Item to Reject',",
+                  "            category: 'Other',",
+                  "            description: 'Vague description for rejection test',",
+                  "            location: 'Campus Ground',",
+                  "            date: '2026-11-20',",
+                  "            type: 'lost'",
+                  "        })",
+                  "    }",
+                  "}, function (err, res) {",
+                  "    if (!err && res.code === 201) {",
+                  "        const data = res.json();",
+                  "        pm.environment.set('rejectItemId', data.item._id);",
+                  "    }",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.expect(pm.response.code).to.eql(200);",
+                  "});",
+                  "",
+                  "pm.test('Item status successfully updated to rejected', function () {",
+                  "    let jsonData = null;",
+                  "    try { jsonData = pm.response.json(); } catch (e) { jsonData = null; }",
+                  "    pm.expect(jsonData, 'Response body should be valid JSON').to.be.an('object');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData.item.status).to.eql('rejected');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"rejected\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/items/{{rejectItemId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "items",
+                "{{rejectItemId}}",
+                "status"
+              ]
+            },
+            "description": "Admin rejects a pending item report."
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Claim Management",
+      "description": "Student claim submission, self-claim rejection, duplicate claim prevention, admin approval, and competing claims auto-rejection.",
+      "item": [
+        {
+          "name": "13. Student Submits Claim",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Ensure second student exists and is authenticated",
+                  "const baseUrl = pm.environment.get('baseUrl');",
+                  "const ts = Date.now();",
+                  "const claimantEmail = `claimant_${ts}@saiuniversity.edu.in`;",
+                  "const claimantReg = `SAI${Math.floor(1000 + Math.random() * 9000)}`;",
+                  "const password = 'ClaimantPass123!';",
+                  "pm.environment.set('secondStudentEmail', claimantEmail);",
+                  "pm.environment.set('secondStudentPassword', password);",
+                  "",
+                  "pm.sendRequest({",
+                  "    url: baseUrl + '/api/auth/register',",
+                  "    method: 'POST',",
+                  "    header: { 'Content-Type': 'application/json' },",
+                  "    body: {",
+                  "        mode: 'raw',",
+                  "        raw: JSON.stringify({",
+                  "            firstName: 'Claimant',",
+                  "            lastName: 'Student',",
+                  "            registrationNumber: claimantReg,",
+                  "            email: claimantEmail,",
+                  "            password: password",
+                  "        })",
+                  "    }",
+                  "}, function (regErr, regRes) {",
+                  "    pm.sendRequest({",
+                  "        url: baseUrl + '/api/auth/login',",
+                  "        method: 'POST',",
+                  "        header: { 'Content-Type': 'application/json' },",
+                  "        body: {",
+                  "            mode: 'raw',",
+                  "            raw: JSON.stringify({",
+                  "                identifier: claimantEmail,",
+                  "                password: password",
+                  "            })",
+                  "        }",
+                  "    }, function (loginErr, loginRes) {",
+                  "        if (!loginErr && loginRes.code === 200) {",
+                  "            pm.environment.set('secondStudentToken', loginRes.json().token);",
+                  "        }",
+                  "    });",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 201 Created', function () {",
+                  "    pm.expect(pm.response.code).to.eql(201);",
+                  "});",
+                  "",
+                  "pm.test('Claim successfully submitted in pending state', function () {",
+                  "    let jsonData = null;",
+                  "    try { jsonData = pm.response.json(); } catch (e) { jsonData = null; }",
+                  "    pm.expect(jsonData, 'Response body should be valid JSON').to.be.an('object');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData.claim).to.be.an('object');",
+                  "    pm.expect(jsonData.claim.status).to.eql('pending');",
+                  "    if (jsonData.claim && jsonData.claim._id) {",
+                  "        pm.environment.set('claimId', jsonData.claim._id);",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{secondStudentToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"itemId\": \"{{itemId}}\",\n  \"claimDescription\": \"This is my blue scientific calculator fx-991EX. It has my initial HR engraved on the back casing.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/claims",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "claims"
+              ]
+            },
+            "description": "A different student submits a claim for the approved item. Stores claimId."
+          }
+        },
+        {
+          "name": "14. Prevent Reporter from Claiming Own Item",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400 Bad Request', function () {",
+                  "    pm.expect(pm.response.code).to.eql(400);",
+                  "});",
+                  "",
+                  "pm.test('Blocked with error: cannot claim own reported item', function () {",
+                  "    let jsonData = null;",
+                  "    try { jsonData = pm.response.json(); } catch (e) { jsonData = null; }",
+                  "    pm.expect(jsonData, 'Response body should be valid JSON').to.be.an('object');",
+                  "    pm.expect(jsonData.success).to.be.false;",
+                  "    pm.expect(jsonData.message).to.include('cannot claim an item you reported');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"itemId\": \"{{itemId}}\",\n  \"claimDescription\": \"Attempting to claim the item I reported.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/claims",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "claims"
+              ]
+            },
+            "description": "Confirms that the student who reported the item cannot submit a claim for it."
+          }
+        },
+        {
+          "name": "15. Prevent Duplicate Claims",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400 Bad Request', function () {",
+                  "    pm.expect(pm.response.code).to.eql(400);",
+                  "});",
+                  "",
+                  "pm.test('Blocked with error: already submitted claim for this item', function () {",
+                  "    let jsonData = null;",
+                  "    try { jsonData = pm.response.json(); } catch (e) { jsonData = null; }",
+                  "    pm.expect(jsonData, 'Response body should be valid JSON').to.be.an('object');",
+                  "    pm.expect(jsonData.success).to.be.false;",
+                  "    pm.expect(jsonData.message).to.include('already have a pending claim');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{secondStudentToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"itemId\": \"{{itemId}}\",\n  \"claimDescription\": \"Submitting a second claim for the exact same item.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/claims",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "claims"
+              ]
+            },
+            "description": "Confirms that a student cannot submit multiple pending claims for the same item."
+          }
+        },
+        {
+          "name": "16. Admin Approves Claim",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Register a third student and create a competing claim so we can verify auto-rejection",
+                  "const baseUrl = pm.environment.get('baseUrl');",
+                  "const ts = Date.now();",
+                  "const compEmail = `competitor_${ts}@saiuniversity.edu.in`;",
+                  "const compReg = `SAI${Math.floor(1000 + Math.random() * 9000)}`;",
+                  "const password = 'CompPass123!';",
+                  "",
+                  "pm.sendRequest({",
+                  "    url: baseUrl + '/api/auth/register',",
+                  "    method: 'POST',",
+                  "    header: { 'Content-Type': 'application/json' },",
+                  "    body: {",
+                  "        mode: 'raw',",
+                  "        raw: JSON.stringify({",
+                  "            firstName: 'Competitor',",
+                  "            lastName: 'Claimant',",
+                  "            registrationNumber: compReg,",
+                  "            email: compEmail,",
+                  "            password: password",
+                  "        })",
+                  "    }",
+                  "}, function (rErr, rRes) {",
+                  "    pm.sendRequest({",
+                  "        url: baseUrl + '/api/auth/login',",
+                  "        method: 'POST',",
+                  "        header: { 'Content-Type': 'application/json' },",
+                  "        body: {",
+                  "            mode: 'raw',",
+                  "            raw: JSON.stringify({",
+                  "                identifier: compEmail,",
+                  "                password: password",
+                  "            })",
+                  "        }",
+                  "    }, function (lErr, lRes) {",
+                  "        if (!lErr && lRes.code === 200) {",
+                  "            const compToken = lRes.json().token;",
+                  "            pm.sendRequest({",
+                  "                url: baseUrl + '/api/claims',",
+                  "                method: 'POST',",
+                  "                header: {",
+                  "                    'Content-Type': 'application/json',",
+                  "                    'Authorization': 'Bearer ' + compToken",
+                  "                },",
+                  "                body: {",
+                  "                    mode: 'raw',",
+                  "                    raw: JSON.stringify({",
+                  "                        itemId: pm.environment.get('itemId'),",
+                  "                        claimDescription: 'Competing claim for the calculator.'",
+                  "                    })",
+                  "                }",
+                  "            }, function (cErr, cRes) {",
+                  "                if (!cErr && cRes.code === 201) {",
+                  "                    pm.environment.set('secondClaimId', cRes.json().claim._id);",
+                  "                }",
+                  "            });",
+                  "        }",
+                  "    });",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.expect(pm.response.code).to.eql(200);",
+                  "});",
+                  "",
+                  "pm.test('Claim is successfully approved', function () {",
+                  "    let jsonData = null;",
+                  "    try { jsonData = pm.response.json(); } catch (e) { jsonData = null; }",
+                  "    pm.expect(jsonData, 'Response body should be valid JSON').to.be.an('object');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData.claim.status).to.eql('approved');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"approved\",\n  \"adminRemark\": \"Verified ID and calculator serial number matches records.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/claims/{{claimId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "claims",
+                "{{claimId}}",
+                "status"
+              ]
+            },
+            "description": "Admin approves the legitimate student claim."
+          }
+        },
+        {
+          "name": "17. Competing Claims Automatically Rejected",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.expect(pm.response.code).to.eql(200);",
+                  "});",
+                  "",
+                  "pm.test('Competing pending claim was automatically rejected', function () {",
+                  "    let jsonData = null;",
+                  "    try { jsonData = pm.response.json(); } catch (e) { jsonData = null; }",
+                  "    pm.expect(jsonData, 'Response body should be valid JSON').to.be.an('object');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    const competingId = pm.environment.get('secondClaimId');",
+                  "    if (competingId && jsonData.claims) {",
+                  "        const competingClaim = jsonData.claims.find(c => c._id === competingId);",
+                  "        pm.expect(competingClaim).to.be.an('object');",
+                  "        pm.expect(competingClaim.status).to.eql('rejected');",
+                  "        pm.expect(competingClaim.adminRemark).to.include('claimed by another student');",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/claims",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "claims"
+              ]
+            },
+            "description": "Fetches claims queue to assert that the rival pending claim on the item transitioned to 'rejected'."
+          }
+        },
+        {
+          "name": "18. Student Cannot Access Admin Claim APIs",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 403 Forbidden', function () {",
+                  "    pm.expect(pm.response.code).to.eql(403);",
+                  "});",
+                  "",
+                  "pm.test('Access denied for student token on admin claims endpoint', function () {",
+                  "    let jsonData = null;",
+                  "    try { jsonData = pm.response.json(); } catch (e) { jsonData = null; }",
+                  "    pm.expect(jsonData, 'Response body should be valid JSON').to.be.an('object');",
+                  "    pm.expect(jsonData.success).to.be.false;",
+                  "    pm.expect(jsonData.message).to.include('Admin privileges required');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/claims",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "claims"
+              ]
+            },
+            "description": "Verifies student token is strictly rejected (HTTP 403) from fetching the all-claims administrative endpoint."
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Handover Confirmation",
+      "description": "Admin confirmation of physical item handover, role check on handover, and duplicate handover prevention.",
+      "item": [
+        {
+          "name": "19. Admin Marks Item as Received",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.expect(pm.response.code).to.eql(200);",
+                  "});",
+                  "",
+                  "pm.test('Claim marked received, handoverDate recorded, and item marked returned', function () {",
+                  "    let jsonData = null;",
+                  "    try { jsonData = pm.response.json(); } catch (e) { jsonData = null; }",
+                  "    pm.expect(jsonData, 'Response body should be valid JSON').to.be.an('object');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData.claim.status).to.eql('received');",
+                  "    pm.expect(jsonData.claim.handoverDate).to.be.ok;",
+                  "    pm.expect(jsonData.item.status).to.eql('returned');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/claims/{{claimId}}/handover",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "claims",
+                "{{claimId}}",
+                "handover"
+              ]
+            },
+            "description": "Admin confirms that the student physically received the item."
+          }
+        },
+        {
+          "name": "20. Student Cannot Confirm Handover",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 403 Forbidden', function () {",
+                  "    pm.expect(pm.response.code).to.eql(403);",
+                  "});",
+                  "",
+                  "pm.test('Student is blocked from confirming handover', function () {",
+                  "    let jsonData = null;",
+                  "    try { jsonData = pm.response.json(); } catch (e) { jsonData = null; }",
+                  "    pm.expect(jsonData, 'Response body should be valid JSON').to.be.an('object');",
+                  "    pm.expect(jsonData.success).to.be.false;",
+                  "    pm.expect(jsonData.message).to.include('Admin privileges required');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{studentToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/claims/{{claimId}}/handover",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "claims",
+                "{{claimId}}",
+                "handover"
+              ]
+            },
+            "description": "Verifies student token is forbidden from executing the handover confirmation endpoint."
+          }
+        },
+        {
+          "name": "21. Prevent Duplicate Handover",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400 Bad Request', function () {",
+                  "    pm.expect(pm.response.code).to.eql(400);",
+                  "});",
+                  "",
+                  "pm.test('Blocked with error: already marked as received', function () {",
+                  "    let jsonData = null;",
+                  "    try { jsonData = pm.response.json(); } catch (e) { jsonData = null; }",
+                  "    pm.expect(jsonData, 'Response body should be valid JSON').to.be.an('object');",
+                  "    pm.expect(jsonData.success).to.be.false;",
+                  "    pm.expect(jsonData.message).to.include('already been marked as received');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/claims/{{claimId}}/handover",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "claims",
+                "{{claimId}}",
+                "handover"
+              ]
+            },
+            "description": "Verifies that executing handover on an already-received claim is rejected with HTTP 400."
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Password Recovery",
+      "description": "Password reset OTP generation, email submission, and invalid OTP verification rejection.",
+      "item": [
+        {
+          "name": "22. Request OTP",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.expect(pm.response.code).to.eql(200);",
+                  "});",
+                  "",
+                  "pm.test('Returns confirmation that OTP has been sent', function () {",
+                  "    let jsonData = null;",
+                  "    try { jsonData = pm.response.json(); } catch (e) { jsonData = null; }",
+                  "    pm.expect(jsonData, 'Response body should be valid JSON').to.be.an('object');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData.message).to.include('OTP will be sent');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{studentEmail}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/password/request-otp",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "password",
+                "request-otp"
+              ]
+            },
+            "description": "Initiates OTP request for student password reset."
+          }
+        },
+        {
+          "name": "23. Reject Invalid OTP",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400 Bad Request', function () {",
+                  "    pm.expect(pm.response.code).to.eql(400);",
+                  "});",
+                  "",
+                  "pm.test('Rejects bogus OTP with descriptive security error', function () {",
+                  "    let jsonData = null;",
+                  "    try { jsonData = pm.response.json(); } catch (e) { jsonData = null; }",
+                  "    pm.expect(jsonData, 'Response body should be valid JSON').to.be.an('object');",
+                  "    pm.expect(jsonData.success).to.be.false;",
+                  "    pm.expect(jsonData.message).to.be.a('string');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{studentEmail}}\",\n  \"otp\": \"000000\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/password/verify-otp",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "password",
+                "verify-otp"
+              ]
+            },
+            "description": "Submits an invalid OTP ('000000') to verify robust rejection and prevention of unauthorized resets."
+          }
+        }
+      ]
+    }
+  ]
+}

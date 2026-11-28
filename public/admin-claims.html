@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Claims | Sai Lost & Found</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="admin-claims-page">
+
+    <header class="navbar">
+
+        <div class="logo">
+            <img src="/assets/clg.png" alt="Sai University Logo">
+            <span>Admin Panel</span>
+        </div>
+
+        <nav>
+            <a href="/admin-dashboard.html">Dashboard</a>
+            <a href="/admin-items.html">Manage Reports</a>
+            <a href="/browse.html">Browse Items</a>
+        </nav>
+
+    </header>
+
+    <main class="admin-claims-container">
+
+        <a href="/admin-dashboard.html" class="admin-claims-back">
+            <span>←</span> Back to Dashboard
+        </a>
+
+        <div class="admin-claims-heading">
+            <h1>Manage Student Claims</h1>
+            <p>Review and process student requests to claim found items.</p>
+        </div>
+
+        <div id="message"></div>
+
+        <section id="claimsContainer" class="admin-claims-grid">
+
+            <p class="claims-loading">Loading student claims...</p>
+
+        </section>
+
+    </main>
+
+    <script src="/js/admin-claims.js"></script>
+
+</body>
+</html>

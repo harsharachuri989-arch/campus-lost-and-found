@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Sai Lost & Found</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="student-login-page">
+
+    <header class="navbar">
+
+        <div class="logo">
+            <img src="/assets/clg.png" alt="Sai University Logo">
+            <span>Lost & Found</span>
+        </div>
+
+        <nav>
+            <a href="/index.html">Home</a>
+            <a href="/browse.html">Browse Items</a>
+        </nav>
+
+    </header>
+
+
+    <main class="auth-container">
+
+        <section class="auth-card">
+
+            <a href="/index.html" class="back-home-btn">
+                <span>←</span> Back to Home
+            </a>
+
+            <h1>Welcome Back</h1>
+
+            <p>Login to your Sai University account.</p>
+
+
+            <form id="loginForm">
+
+                <label for="identifier">
+                    University Email / Registration Number / Staff ID
+                </label>
+
+                <input
+                    type="text"
+                    id="identifier"
+                    placeholder="Enter email or ID"
+                    required
+                >
+
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter password"
+                    required
+                >
+
+                <div class="forgot-password-link">
+                    <a href="/forgot-password.html">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="auth-button">
+                    Login
+                </button>
+
+                <p id="message"></p>
+
+            </form>
+
+
+            <p class="auth-footer">
+                Don't have an account?
+                <a href="/register.html">Create Account</a>
+            </p>
+
+            <p class="auth-footer admin-login-link">
+                Are you an administrator?
+                <a href="/admin-login.html">Staff & Admin Login</a>
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <script src="/js/login.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Items | Sai Lost & Found</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="browse-page">
+
+    <!-- Navigation -->
+    <header class="navbar">
+
+        <a href="/index.html" class="logo">
+            <img src="/assets/clg.png" alt="Sai University Logo">
+            <span>Lost & Found</span>
+        </a>
+
+        <nav id="navigationLinks">
+            <a href="/index.html">Home</a>
+            <a href="/browse.html" class="active">Browse Items</a>
+            <a href="/login.html">Login</a>
+        </nav>
+
+    </header>
+
+    <!-- Page Heading -->
+    <main class="browse-main">
+
+        <section class="browse-hero">
+
+            <a href="/index.html" class="browse-back-link">
+                ← Back to Home
+            </a>
+
+            <span class="browse-eyebrow">CAMPUS COMMUNITY</span>
+
+            <h1>Browse Lost & Found Items</h1>
+
+            <p>
+                Your missing belongings might be closer than you think.
+                Explore items reported by the Sai University community.
+            </p>
+
+        </section>
+
+        <!-- Items Section -->
+        <section class="browse-content">
+
+            <div class="browse-section-heading">
+                <div>
+                    <span>DISCOVER</span>
+                    <h2>Explore Items</h2>
+                    <p>Search and filter reported belongings.</p>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="filter-container browse-filters">
+
+                <div class="browse-search-group">
+                    <label for="searchInput">Search Items</label>
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search by name, description, location..."
+                    >
+                </div>
+
+                <div class="browse-filter-group">
+                    <label for="categoryFilter">Category</label>
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Books">Books</option>
+                        <option value="Accessories">Accessories</option>
+                        <option value="Documents">Documents</option>
+                        <option value="Clothing">Clothing</option>
+                        <option value="Others">Others</option>
+                    </select>
+                </div>
+
+                <div class="browse-filter-group">
+                    <label for="typeFilter">Item Type</label>
+                    <select id="typeFilter">
+                        <option value="">All Items</option>
+                        <option value="lost">Lost</option>
+                        <option value="found">Found</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- Items loaded through JavaScript -->
+            <div id="allItemsContainer">
+                Loading items...
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Claim Modal -->
+    <div id="claimModal" class="claim-modal" style="display: none;">
+
+        <div class="claim-modal-card">
+
+            <button
+                type="button"
+                id="closeClaimModalBtn"
+                class="claim-close-btn"
+                aria-label="Close claim form"
+            >
+                ×
+            </button>
+
+            <span class="claim-modal-eyebrow">ITEM RECOVERY</span>
+
+            <h2>Claim This Item</h2>
+
+            <p id="claimModalItemName" class="claim-item-name"></p>
+
+            <p class="claim-instruction">
+                Provide identifying details to help the administrator
+                verify that this item belongs to you.
+            </p>
+
+            <form id="claimForm">
+
+                <input type="hidden" id="claimItemId">
+
+                <label for="claimDescription">
+                    Proof of Ownership / Identifying Details
+                </label>
+
+                <textarea
+                    id="claimDescription"
+                    rows="5"
+                    placeholder="Describe distinct features, contents, serial numbers, marks or location details..."
+                    required
+                ></textarea>
+
+                <div class="claim-modal-buttons">
+
+                    <button type="submit" class="claim-submit-btn">
+                        Submit Claim
+                    </button>
+
+                    <button
+                        type="button"
+                        id="cancelClaimBtn"
+                        class="claim-cancel-btn"
+                    >
+                        Cancel
+                    </button>
+
+                </div>
+
+                <p id="claimModalMessage"></p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- Item and Claim Functionality -->
+    <script src="/js/main.js"></script>
+
+    <!-- Dynamic Navigation -->
+    <script>
+
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const user = JSON.parse(localStorage.getItem('user') || 'null');
+            const token = localStorage.getItem('token');
+            const navigation = document.getElementById('navigationLinks');
+
+            if (!navigation) return;
+
+            // Admin Navigation
+            if (user?.role === 'admin' && token) {
+
+                navigation.innerHTML = `
+                    <a href="/index.html">Home</a>
+                    <a href="/browse.html" class="active">Browse Items</a>
+                    <a href="/admin-items.html">Manage Reports</a>
+                    <a href="/admin-claims.html">Manage Claims</a>
+                    <a href="/admin-dashboard.html">Admin Dashboard</a>
+                `;
+
+            }
+
+            // Student Navigation
+            else if (user?.role === 'student' && token) {
+
+                navigation.innerHTML = `
+                    <a href="/index.html">Home</a>
+                    <a href="/browse.html" class="active">Browse Items</a>
+                    <a href="/report.html">Report Item</a>
+                    <a href="/student-dashboard.html">Dashboard</a>
+                `;
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

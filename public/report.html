@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Report an Item | Sai Lost & Found</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="report-page">
+
+    <!-- Navigation -->
+    <header class="navbar">
+
+        <a href="/index.html" class="logo">
+            <img src="/assets/clg.png" alt="Sai University Logo">
+            <span>Lost & Found</span>
+        </a>
+
+        <nav>
+            <a href="/index.html">Home</a>
+            <a href="/browse.html">Browse Items</a>
+            <a href="/student-dashboard.html">Dashboard</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Report Form -->
+    <main class="auth-container report-container">
+
+        <section class="auth-card report-card">
+
+            <a href="/index.html" class="back-home-btn">
+                <span>←</span> Back to Home
+            </a>
+
+            <span class="report-eyebrow">CAMPUS COMMUNITY</span>
+
+            <h1>Report an Item</h1>
+
+            <p class="report-intro">
+                Help the campus community reunite with their belongings.
+                Provide accurate details to make identification easier.
+            </p>
+
+
+            <form id="reportForm">
+
+                <label for="type">Report Type</label>
+
+                <select id="type" required>
+                    <option value="">Select type</option>
+                    <option value="lost">I Lost an Item</option>
+                    <option value="found">I Found an Item</option>
+                </select>
+
+
+                <label for="itemName">Item Name</label>
+
+                <input
+                    type="text"
+                    id="itemName"
+                    placeholder="Example: Black Wallet"
+                    required
+                >
+
+
+                <label for="category">Category</label>
+
+                <select id="category" required>
+                    <option value="">Select category</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Books">Books</option>
+                    <option value="Accessories">Accessories</option>
+                    <option value="Documents">Documents</option>
+                    <option value="Clothing">Clothing</option>
+                    <option value="Others">Others</option>
+                </select>
+
+
+                <label for="description">Description</label>
+
+                <textarea
+                    id="description"
+                    rows="4"
+                    placeholder="Describe the item, its colour, unique features, marks or other identifying details..."
+                    required
+                ></textarea>
+
+
+                <label for="location">Location</label>
+
+                <input
+                    type="text"
+                    id="location"
+                    placeholder="Where was it lost or found?"
+                    required
+                >
+
+
+                <label for="date">Date</label>
+
+                <input
+                    type="date"
+                    id="date"
+                    required
+                >
+
+
+                <!-- Image Upload -->
+                <label for="image">Upload Item Image (Optional)</label>
+
+                <div class="report-upload-box">
+
+                    <span class="upload-icon">↑</span>
+
+                    <p class="upload-title">Choose an item image</p>
+
+                    <p class="upload-description">
+                        PNG, JPG or WEBP formats
+                    </p>
+
+                    <input
+                        type="file"
+                        id="image"
+                        accept="image/png, image/jpeg, image/webp"
+                    >
+
+                </div>
+
+
+                <!-- Image Preview -->
+                <div id="imagePreviewContainer" class="report-preview">
+
+                    <p>Image Preview</p>
+
+                    <img
+                        id="imagePreview"
+                        alt="Selected item preview"
+                    >
+
+                </div>
+
+
+                <button type="submit" class="auth-button">
+                    Submit Report
+                    <span aria-hidden="true">→</span>
+                </button>
+
+            </form>
+
+
+            <div id="message"></div>
+
+            <p class="report-note">
+                Your report will be reviewed by the university administrator.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <script src="/js/report.js"></script>
+
+</body>
+</html>
